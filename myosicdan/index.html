@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101210">
+  <title>묘식단 발표</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --surface: #161916;
+  --edge: #ffffff27;
+  --text: #f1f4f1;
+  --accent: #b4d5ba;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #101210; color: var(--text); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #a5dbaf; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.presenter {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101210;
+  overflow: hidden;
+}
+.deck {
+  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  position: relative;
+  background: #f5f5f5;
+  overflow: hidden;
+  isolation: isolate;
+}
+.slide { position: absolute; inset: 0; margin: 0; }
+.slide-art { width: 100%; height: 100%; display: block; object-fit: contain; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.demo-slide {
+  color-scheme: light;
+  background: #f5f5f5;
+  color: #131514;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+}
+.corner-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12.6%;
+  height: 18%;
+  border-bottom-left-radius: 100%;
+  background: #e9f0e9;
+}
+.slide-number {
+  position: absolute;
+  top: 5%;
+  right: 3.75%;
+  margin: 0;
+  color: #59665b;
+  font-size: .95cqw;
+  font-variant-numeric: tabular-nums;
+}
+.section-tag {
+  position: absolute;
+  left: 5%;
+  top: 10%;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  width: 13.5%;
+  min-height: 4.9%;
+  margin: 0;
+  padding: 0 1.1%;
+  border: 1px solid #dce2de;
+  border-radius: 100px;
+  background: #ecefed;
+  color: #2c3631;
+  font-size: .96cqw;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-weight: 650;
+}
+.section-tag::before {
+  content: '';
+  flex: 0 0 .67cqw;
+  height: .67cqw;
+  border-radius: 50%;
+  background: #577960;
+}
+.demo-title {
+  position: absolute;
+  top: 18.75%;
+  left: 5.5%;
+  width: 59%;
+  margin: 0;
+  font-size: 3.77cqw;
+  line-height: 1.17;
+  letter-spacing: -.016em;
+  font-weight: 400;
+  transform: scaleX(1.045);
+  transform-origin: left top;
+}
+.demo-title strong { color: #50745b; font-weight: 800; }
+.demo-intro {
+  position: absolute;
+  top: 37.7%;
+  left: 5.5%;
+  width: 55%;
+  margin: 0;
+  color: #555d57;
+  font-size: 1.7cqw;
+  line-height: 1.22;
+  letter-spacing: -.008em;
+}
+.feature-list {
+  position: absolute;
+  top: 55.75%;
+  left: 5%;
+  width: 54%;
+  display: grid;
+  gap: .97cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feature-list li, .quick-facts li {
+  border: 1px solid #dce2de;
+  border-radius: 1.4cqw;
+  background: #ecefed;
+}
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  min-height: 4.65cqw;
+  padding: .5cqw 1.38cqw;
+  color: #303832;
+  font-size: 1.5cqw;
+  letter-spacing: -.021em;
+}
+.row-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  background: #51755d;
+  font: 700 .91cqw -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+.quick-facts {
+  position: absolute;
+  top: 57.4%;
+  left: 5%;
+  width: 52.8%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .97cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quick-facts li { min-height: 7.75cqw; padding: 1.38cqw 1.8cqw; }
+.quick-facts strong { display: block; font-size: 1.85cqw; margin-bottom: .42cqw; }
+.quick-facts span { display: block; color: #535e56; font-size: 1.06cqw; white-space: nowrap; }
+
+/* The bezel, clipped screen and contained video follow the supplied phone mockup. */
+.phone {
+  position: absolute;
+  left: 68.7%;
+  top: 10.05%;
+  width: 22.1%;
+  height: 82.25%;
+  border: .24cqw solid #797e7c;
+  border-radius: 3.6cqw;
+  padding: .47cqw;
+  background: #171a18;
+  box-shadow: 0 0 0 .07cqw #202421, 0 .27cqw .73cqw #15231723, inset 0 0 0 .08cqw #b8bfba;
+}
+.phone::before, .phone::after {
+  content: '';
+  position: absolute;
+  width: .24cqw;
+  border-radius: .12cqw;
+  background: #565c58;
+}
+.phone::before { left: -.36cqw; top: 19%; height: 12%; }
+.phone::after { right: -.36cqw; top: 24%; height: 11%; }
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 2.94cqw;
+  background: #fff;
+}
+.phone-screen video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.screen-toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.screen-toggle:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.play-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 4.15cqw, 80px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  background: #17231dea;
+  box-shadow: 0 2px 10px #1016123f;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.phone:not([data-playing]) .play-mark, .screen-toggle:hover .play-mark, .screen-toggle:focus-visible .play-mark { opacity: 1; }
+.play-mark::before {
+  content: '';
+  width: 32%;
+  aspect-ratio: 1;
+  margin-left: 7%;
+  background: currentColor;
+  clip-path: polygon(13% 0, 100% 50%, 13% 100%);
+}
+.phone[data-playing] .play-mark::before { margin-left: 0; clip-path: polygon(0 0, 32% 0, 32% 100%, 0 100%, 0 0, 68% 0, 100% 0, 100% 100%, 68% 100%, 68% 0); }
+.video-bar {
+  position: absolute;
+  right: 3.5%;
+  bottom: 3%;
+  left: 3.5%;
+  display: flex;
+  gap: .45cqw;
+  align-items: center;
+  min-height: 2.8cqw;
+  padding: .2cqw .67cqw;
+  border: 1px solid #ffffff45;
+  border-radius: 1cqw;
+  color: white;
+  background: #17231de6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms;
+}
+.phone:hover .video-bar, .phone:focus-within .video-bar { opacity: 1; pointer-events: auto; }
+.video-seek { flex: 1; min-width: 0; margin: 0; height: 20px; accent-color: #a9dcb0; cursor: pointer; }
+.video-time { font-size: clamp(8px, .85cqw, 15px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.video-error {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 60%;
+  margin: 0;
+  padding: .6em;
+  border-radius: .6em;
+  color: white;
+  background: #1c2822ed;
+  font-size: clamp(9px, 1.1cqw, 21px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.toolbar {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+  background: #1a231de8;
+  color: var(--text);
+  box-shadow: 0 4px 20px #0c150b40;
+  transform: translateX(-50%);
+  z-index: 2;
+  transition: opacity 180ms;
+}
+.toolbar button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 9px;
+  color: inherit;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  white-space: nowrap;
+}
+.toolbar button:enabled:hover { background: #ffffff1b; }
+.toolbar button:disabled { opacity: .33; }
+.toolbar .counter { min-width: 60px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.separator { width: 1px; height: 19px; background: var(--edge); margin: 0 3px; }
+.chevron { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); margin-left: -3px; }
+.chevron.left { transform: rotate(135deg); margin-left: 3px; }
+.fullscreen-mark {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  clip-path: polygon(0 0, 34% 0, 34% 34%, 66% 34%, 66% 0, 100% 0, 100% 34%, 66% 34%, 66% 66%, 100% 66%, 100% 100%, 66% 100%, 66% 66%, 34% 66%, 34% 100%, 0 100%, 0 66%, 34% 66%, 34% 34%, 0 34%);
+}
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #a5c7ac37;
+  pointer-events: none;
+}
+.progress span { display: block; height: 100%; background: #9cc5a4; }
+.presenter.idle .toolbar:not(:focus-within):not(:hover) { opacity: 0; }
+.presenter.idle .progress { opacity: 0; }
+.presenter.idle { cursor: none; }
+.presenter.idle:has(.phone:hover) { cursor: auto; }
+@media (hover: none) {
+  .presenter.idle .toolbar, .presenter.idle .progress { opacity: 1; }
+  .video-bar { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .toolbar { bottom: 4px; padding: 2px; }
+  .toolbar button { height: 29px; min-width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+.page-picker {
+  width: min(510px, calc(100% - 30px));
+  max-height: calc(100% - 30px);
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 15px 60px #0008;
+}
+.page-picker::backdrop { background: #080c09aa; }
+.picker-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.picker-top h2 { margin: 0; font-size: 16px; }
+.picker-close, .page-grid button {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: #232c26;
+  color: inherit;
+}
+.picker-close { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.page-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(131px, 1fr)); gap: 7px; }
+.page-grid button { display: flex; gap: 8px; align-items: baseline; min-height: 37px; padding: 8px 9px; text-align: left; font-size: 13px; }
+.page-grid .page-order { color: var(--accent); font-variant-numeric: tabular-nums; }
+.page-grid button:hover, .picker-close:hover { background: #303d32; }
+.page-grid button[aria-current='page'] { border-color: #a5d0ab; background: #344638; }
+.controls-status { position: absolute; z-index: 3; bottom: 66px; left: 50%; transform: translateX(-50%); border-radius: 10px; padding: 8px 12px; background: #152219e6; color: #fff; text-align: center; font-size: 13px; }
+
+.myo-cover { color: #141714; background: #f5f5f5; }
+.myo-cover-content { position: absolute; inset: 0 5% 8%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.myo-cover h1 { margin: 0 0 1.65cqw; font-size: 6cqw; letter-spacing: -.05em; line-height: 1.2; }
+.myo-cover-content p { margin: 0; color: #555c56; font-size: 1.72cqw; }
+.myo-cover ul { padding: 0; margin: 3cqw 0 0; display: flex; gap: .8cqw; list-style: none; }
+.myo-cover li { border: 1px solid #d8dfdb; background: #edf0ee; border-radius: 999px; padding: .72cqw 1.2cqw; font-size: 1.2cqw; font-weight: 650; }
+.myo-cover-credit { position: absolute; bottom: 8%; right: 5.8%; margin: 0; color: #555c56; text-align: right; font-size: 1.14cqw; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="presenter">
+    <main class="deck" aria-label="묘식단 발표 슬라이드">
+<section class="slide myo-cover" data-title="묘식단 소개" aria-label="1페이지 묘식단 소개">
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">01</p>
+  <div class="myo-cover-content">
+    <h1>묘식단</h1>
+    <p>반려묘의 식단, 데일리 컨디션, 건강검진 결과, 복약 일정을 한곳에서 관리하는 앱</p>
+    <ul aria-label="주요 기능">
+      <li>식단 관리</li><li>건강 기록</li><li>복약 알림</li>
+    </ul>
+  </div>
+  <p class="myo-cover-credit">컴퓨터시스템공학과<br>김승아 · 조민우</p>
+</section>
+<section class="slide" data-title="문제" aria-label="2페이지 문제" hidden>
+  <img class="slide-art" src="assets/slide-02.png" width="1920" height="1080" alt="Problem. 고양이 건강 기록은 생각보다 쉽게 흩어집니다. 식단은 메모장에, 배변 기록은 기억에, 검사지는 사진첩에 남아 보호자가 흐름을 보기 어렵습니다. 급여량과 음수량을 꾸준히 비교하기 어렵고 배변과 배뇨 변화가 늦게 발견되며 검사 수치와 생활 기록이 분리되어 있습니다." draggable="false">
+</section>
+<section class="slide" data-title="해결책" aria-label="3페이지 해결책" hidden>
+  <img class="slide-art" src="assets/slide-03.png" width="1920" height="1080" alt="Solution. 묘식단은 매일의 작은 기록을 건강 흐름으로 연결합니다. 식단에서 사료 정보와 권장 급여량을 확인하고 데일리에서 물, 화장실, 체중, 급여를 날짜별로 기록합니다. 결과지에서는 혈액검사 수치를 저장하고 상세 분석을 볼 수 있습니다." draggable="false">
+</section>
+<section class="slide" data-title="사용 흐름" aria-label="4페이지 사용 흐름" hidden>
+  <img class="slide-art" src="assets/slide-04.png" width="1920" height="1080" alt="User Flow. 로그인 후 고양이를 선택하면 모든 기록이 한 기준으로 쌓입니다. 앱을 다시 켜도 선택은 유지됩니다. Google 로그인, 고양이 등록, 홈 진입, 고양이별 기록 관리 순으로 진행합니다." draggable="false">
+</section>
+<section class="slide demo-slide" data-title="데일리 기록" aria-label="5페이지 데일리 기록" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">05</p>
+  <p class="section-tag" lang="en">Daily Log</p>
+  <h1 class="demo-title">하루 컨디션을 <strong>숫자와 상태로<br>기록</strong>합니다.</h1>
+  <p class="demo-intro">급여량, 음수량, 소변, 대변, 체중을 기록하고 주간/월간 리포트와 히트맵으로<br>돌아봅니다.</p>
+  <ul class="quick-facts">
+    <li><strong>급여</strong><span>사료와 섭취 칼로리</span></li>
+    <li><strong>물</strong><span>음수량과 상태</span></li>
+    <li><strong>화장실</strong><span>배변/배뇨 변화</span></li>
+    <li><strong>체중</strong><span>일별 변화 기록</span></li>
+  </ul>
+  <div class="phone" role="group" aria-label="데일리 기록 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/daily-log.mp4" poster="assets/daily-log.jpg" aria-label="데일리 기록 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="데일리 기록 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="데일리 기록 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide demo-slide" data-title="건강기록" aria-label="6페이지 건강기록" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">06</p>
+  <p class="section-tag" lang="en">Health Record</p>
+  <h1 class="demo-title">병원 결과지를 <strong>건강기록</strong>으로<br>바꿉니다.</h1>
+  <p class="demo-intro">검사 결과 이미지에서 혈액검사 수치를 추출하고, 고양이 정보에 맞춘 기준 범위와<br>함께 저장합니다.</p>
+  <ol class="feature-list" role="list">
+    <li><span class="row-number" aria-hidden="true">1</span>결과지 이미지 업로드와 OCR/AI 분석</li>
+    <li><span class="row-number" aria-hidden="true">2</span>혈액검사 수치와 이상 여부 저장</li>
+    <li><span class="row-number" aria-hidden="true">3</span>최근 기록과 전체 히스토리 확인</li>
+  </ol>
+  <div class="phone" role="group" aria-label="건강기록 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/health-record.mp4" poster="assets/health-record.jpg" aria-label="건강기록 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="건강기록 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="건강기록 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide demo-slide" data-title="사료" aria-label="7페이지 사료" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">07</p>
+  <p class="section-tag" lang="en">Food</p>
+  <h1 class="demo-title"><strong>사료를 찾고,</strong> 고양이에게 맞는<br><strong>급여량을 계산</strong>합니다.</h1>
+  <p class="demo-intro">사료 DB와 RER 기반 계산을 연결해 식단 화면과 건강평가 화면의 숫자가 일관되게<br>보이도록 합니다.</p>
+  <ol class="feature-list" role="list">
+    <li><span class="row-number" aria-hidden="true">1</span>사료 검색과 카테고리 필터</li>
+    <li><span class="row-number" aria-hidden="true">2</span>체중, 중성화, 활동량 기반 권장 열량</li>
+    <li><span class="row-number" aria-hidden="true">3</span>선택 사료의 급여량을 데일리 기록으로 연결</li>
+  </ol>
+  <div class="phone" role="group" aria-label="사료 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/food.mp4" poster="assets/food.jpg" aria-label="사료 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="사료 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="사료 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide demo-slide" data-title="건강평가" aria-label="8페이지 건강평가" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">08</p>
+  <p class="section-tag" lang="en">Assessment</p>
+  <h1 class="demo-title">기록을 모아 보호자가 읽기 쉬운<br><strong>건강평가로 정리</strong>합니다.</h1>
+  <p class="demo-intro">앱 내부 알고리즘이 먼저 계산하고, 로컬 AI는 결과를 한 줄 요약으로<br>다듬습니다.</p>
+  <ol class="feature-list" role="list">
+    <li><span class="row-number" aria-hidden="true">1</span>최근 7일/30일 식습관 평가</li>
+    <li><span class="row-number" aria-hidden="true">2</span>RER 기반 권장 열량과 체중감량 시나리오</li>
+    <li><span class="row-number" aria-hidden="true">3</span>건강기록 기반 영양 포인트와 사료 추천 후보</li>
+  </ol>
+  <div class="phone" role="group" aria-label="건강평가 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/assessment.mp4" poster="assets/assessment.jpg" aria-label="건강평가 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="건강평가 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="건강평가 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide demo-slide" data-title="복약 관리" aria-label="9페이지 복약 관리" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">09</p>
+  <p class="section-tag" lang="en">Medication</p>
+  <h1 class="demo-title">복약 시간을 저장하고 <strong>로컬 알림</strong>으로<br>놓치지 않게 돕습니다.</h1>
+  <p class="demo-intro">고양이별 약 이름과 복약 시간을 관리하며, 권한 상태에 맞춰 알림을<br>동기화합니다.</p>
+  <ol class="feature-list" role="list">
+    <li><span class="row-number" aria-hidden="true">1</span>약 이름과 여러 복약 시간 저장</li>
+    <li><span class="row-number" aria-hidden="true">2</span>시간별 알림 켜기/끄기</li>
+    <li><span class="row-number" aria-hidden="true">3</span>알림 권한이 꺼진 상태도 안전하게 처리</li>
+  </ol>
+  <div class="phone" role="group" aria-label="복약 관리 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/medication.mp4" poster="assets/medication.jpg" aria-label="복약 관리 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="복약 관리 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="복약 관리 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide demo-slide" data-title="프로필" aria-label="10페이지 프로필" hidden>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="slide-number" aria-hidden="true">10</p>
+  <p class="section-tag" lang="en">Profile</p>
+  <h1 class="demo-title"><strong>기록을 공유</strong>하고 앱 설정을<br>관리합니다.</h1>
+  <p class="demo-intro">진료 상담에 필요한 데일리 로그를 PDF로 내보내고, 알림 설정과 고객센터로<br>이어집니다.</p>
+  <ol class="feature-list" role="list">
+    <li><span class="row-number" aria-hidden="true">1</span>최근 30일/60일 데일리 로그 PDF 생성</li>
+    <li><span class="row-number" aria-hidden="true">2</span>알림 설정과 도움말</li>
+    <li><span class="row-number" aria-hidden="true">3</span>고객센터와 로그아웃</li>
+  </ol>
+  <div class="phone" role="group" aria-label="프로필 아이폰 목업">
+    <div class="phone-screen">
+      <video src="assets/profile.mp4" poster="assets/profile.jpg" aria-label="프로필 시연" playsinline preload="none"></video>
+      <button type="button" class="screen-toggle" aria-label="프로필 시연 재생"><span class="play-mark" aria-hidden="true"></span></button>
+      <div class="video-bar">
+        <input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="프로필 영상 재생 위치" disabled>
+        <span class="video-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
+      <p class="video-error" role="status" hidden>영상을 불러오지 못했습니다. 재생을 다시 눌러 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="slide" data-title="기술 구성" aria-label="11페이지 기술 구성" hidden>
+  <img class="slide-art" src="assets/slide-11.png" width="1920" height="1080" alt="Technology. 모바일 기록 경험과 Firebase 기반 데이터를 연결합니다. React Native 앱 위에 인증, 데이터 저장, 결과지 분석, 로컬 알림, 로컬 AI 요약을 얹은 구조입니다. React Native, TypeScript, React Navigation, Notifee, Zustand, Firebase Auth, Firestore, Storage, Cloud Functions, Gemini, Google Document AI를 사용합니다." draggable="false">
+</section>
+<section class="slide" data-title="마무리" aria-label="12페이지 마무리" hidden>
+  <img class="slide-art" src="assets/slide-12.png" width="1920" height="1080" alt="작은 기록 하나가 고양이의 건강 흐름을 보이게 합니다. 묘식단은 매일의 돌봄을 더 쉽게 남기고, 필요한 순간 더 잘 설명할 수 있게 돕습니다. iOS 15.5 이상, Android 7.0 이상(API 24). 출시 준비 중." draggable="false">
+</section>
+    </main>
+    <nav class="toolbar" aria-label="발표 조작">
+      <button id="previous" type="button" aria-label="이전 페이지" title="이전 페이지 (←)" disabled><span class="chevron left" aria-hidden="true"></span></button>
+      <button id="counter" type="button" class="counter" aria-controls="page-picker" aria-haspopup="dialog" aria-expanded="false" title="페이지 선택">1 / 12</button>
+      <button id="next" type="button" aria-label="다음 페이지" title="다음 페이지 (→)"><span class="chevron" aria-hidden="true"></span></button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="fullscreen" type="button" aria-label="전체화면" title="전체화면 (F)"><span class="fullscreen-mark" aria-hidden="true"></span></button>
+    </nav>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <p class="controls-status" role="status" hidden>전체화면은 브라우저 메뉴에서도 켤 수 있습니다.</p>
+  </div>
+  <dialog class="page-picker" id="page-picker" aria-labelledby="picker-heading">
+    <header class="picker-top"><h2 id="picker-heading">페이지 선택</h2><button type="button" class="picker-close">닫기</button></header>
+    <div class="page-grid">
+      <button type="button" data-page="1"><span class="page-order">01</span>묘식단 소개</button>
+      <button type="button" data-page="2"><span class="page-order">02</span>문제</button>
+      <button type="button" data-page="3"><span class="page-order">03</span>해결책</button>
+      <button type="button" data-page="4"><span class="page-order">04</span>사용 흐름</button>
+      <button type="button" data-page="5"><span class="page-order">05</span>데일리 기록</button>
+      <button type="button" data-page="6"><span class="page-order">06</span>건강기록</button>
+      <button type="button" data-page="7"><span class="page-order">07</span>사료</button>
+      <button type="button" data-page="8"><span class="page-order">08</span>건강평가</button>
+      <button type="button" data-page="9"><span class="page-order">09</span>복약 관리</button>
+      <button type="button" data-page="10"><span class="page-order">10</span>프로필</button>
+      <button type="button" data-page="11"><span class="page-order">11</span>기술 구성</button>
+      <button type="button" data-page="12"><span class="page-order">12</span>마무리</button>
+    </div>
+  </dialog>
+  <script>
+const presenter = document.querySelector('.presenter');
+const deck = document.querySelector('.deck');
+const slides = [...document.querySelectorAll('.slide')];
+const picker = document.querySelector('.page-picker');
+const pageButtons = [...picker.querySelectorAll('[data-page]')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const counter = document.querySelector('#counter');
+const fullscreen = document.querySelector('#fullscreen');
+const progress = document.querySelector('.progress span');
+const announcement = document.querySelector('#announcement');
+const controlsStatus = document.querySelector('.controls-status');
+
+let current = -1;
+let controlsTimer;
+let statusTimer;
+
+function timeLabel(seconds) {
+  const whole = Math.floor(seconds || 0);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+}
+
+function preparePhone(phone) {
+  const movie = phone.querySelector('video');
+  const toggle = phone.querySelector('.screen-toggle');
+  const seek = phone.querySelector('.video-seek');
+  const time = phone.querySelector('.video-time');
+  const error = phone.querySelector('.video-error');
+  const videoTitle = movie.getAttribute('aria-label');
+  let attempted = false;
+  let requestId = 0;
+
+  function update() {
+    const playing = !movie.paused && !movie.ended;
+    phone.toggleAttribute('data-playing', playing);
+    toggle.setAttribute('aria-label', `${videoTitle} ${playing ? '일시정지' : movie.ended ? '다시 재생' : '재생'}`);
+    if (Number.isFinite(movie.duration)) {
+      seek.disabled = false;
+      seek.value = Math.round(movie.currentTime / movie.duration * 1000);
+      seek.setAttribute('aria-valuetext', `${timeLabel(movie.currentTime)} / ${timeLabel(movie.duration)}`);
+      time.textContent = `${timeLabel(movie.currentTime)} / ${timeLabel(movie.duration)}`;
+    }
+  }
+
+  function play(restart = false) {
+    if (restart || movie.ended) movie.currentTime = 0;
+    const thisRequest = ++requestId;
+    attempted = true;
+    error.hidden = true;
+    movie.play().catch(failure => {
+      if (thisRequest !== requestId) return;
+      // The poster and play button stay available if autoplay is blocked.
+      if (failure.name !== 'NotAllowedError' && failure.name !== 'AbortError') error.hidden = false;
+      update();
+    });
+  }
+
+  function stop() {
+    ++requestId;
+    if (attempted) movie.pause();
+  }
+
+  toggle.addEventListener('click', () => {
+    if (!movie.paused && !movie.ended) stop();
+    else if (movie.error) {
+      movie.load();
+      play(true);
+    } else play();
+  });
+  seek.addEventListener('input', () => {
+    if (Number.isFinite(movie.duration)) movie.currentTime = Number(seek.value) / 1000 * movie.duration;
+  });
+  ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended', 'seeked'].forEach(event => {
+    movie.addEventListener(event, update);
+  });
+  movie.addEventListener('error', () => { error.hidden = false; });
+  update();
+  return { start: () => play(true), stop };
+}
+
+const players = slides.map(slide => {
+  const phone = slide.querySelector('.phone');
+  return phone ? preparePhone(phone) : null;
+});
+
+deck.addEventListener('click', event => {
+  if (!event.target.closest('.phone')) goTo(current + 1);
+});
+
+function showControls() {
+  presenter.classList.remove('idle');
+  clearTimeout(controlsTimer);
+  const toolbarWouldCoverSlide = innerWidth / innerHeight >= 1.53;
+  if (!picker.open && toolbarWouldCoverSlide) {
+    controlsTimer = setTimeout(() => presenter.classList.add('idle'), 2800);
+  }
+}
+
+function goTo(index, writeHash = true) {
+  const target = Math.max(0, Math.min(slides.length - 1, index));
+  showControls();
+  if (target === current) return;
+
+  if (current >= 0) {
+    if (slides[current].contains(document.activeElement)) document.activeElement.blur();
+    players[current]?.stop();
+    slides[current].hidden = true;
+    pageButtons[current].removeAttribute('aria-current');
+  }
+  current = target;
+  const active = slides[target];
+  const number = target + 1;
+  const title = active.dataset.title;
+  active.hidden = false;
+  pageButtons[target].setAttribute('aria-current', 'page');
+  previous.disabled = target === 0;
+  next.disabled = target === slides.length - 1;
+  counter.textContent = `${number} / ${slides.length}`;
+  counter.setAttribute('aria-label', `${number} / ${slides.length}페이지 · 페이지 선택`);
+  progress.style.width = `${number / slides.length * 100}%`;
+  announcement.textContent = `${number}페이지 ${title}`;
+  document.title = `${title} · 묘식단 발표`;
+  if (writeHash) history.replaceState(null, '', `#${number}`);
+  players[target]?.start();
+}
+
+function indexFromHash() {
+  const match = /^#(\d+)$/.exec(location.hash);
+  return match ? Number(match[1]) - 1 : 0;
+}
+
+function fullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement;
+}
+
+function fullscreenLabel() {
+  fullscreen.setAttribute('aria-label', fullscreenElement() ? '전체화면 종료' : '전체화면');
+  fullscreen.title = fullscreenElement() ? '전체화면 종료 (F)' : '전체화면 (F)';
+  showControls();
+}
+
+async function toggleFullscreen() {
+  try {
+    if (fullscreenElement()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      await exit.call(document);
+    } else {
+      const element = document.documentElement;
+      const request = element.requestFullscreen || element.webkitRequestFullscreen;
+      await request.call(element);
+    }
+  } catch {
+    controlsStatus.hidden = false;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { controlsStatus.hidden = true; }, 3200);
+  }
+  fullscreenLabel();
+}
+
+previous.addEventListener('click', () => goTo(current - 1));
+next.addEventListener('click', () => goTo(current + 1));
+fullscreen.addEventListener('click', toggleFullscreen);
+for (const event of ['fullscreenchange', 'webkitfullscreenchange']) {
+  document.addEventListener(event, fullscreenLabel);
+}
+
+counter.addEventListener('click', () => {
+  picker.showModal();
+  counter.setAttribute('aria-expanded', 'true');
+  pageButtons[current].focus();
+  showControls();
+});
+picker.querySelector('.picker-close').addEventListener('click', () => picker.close());
+picker.addEventListener('click', event => { if (event.target === picker) picker.close(); });
+picker.addEventListener('close', () => {
+  counter.setAttribute('aria-expanded', 'false');
+  showControls();
+});
+for (const button of pageButtons) {
+  button.addEventListener('click', () => {
+    picker.close();
+    goTo(Number(button.dataset.page) - 1);
+  });
+}
+
+const shortcuts = new Map([
+  ['ArrowRight', () => current + 1], ['ArrowDown', () => current + 1], ['PageDown', () => current + 1],
+  ['ArrowLeft', () => current - 1], ['ArrowUp', () => current - 1], ['PageUp', () => current - 1],
+  ['Home', () => 0], ['End', () => slides.length - 1], [' ', event => current + (event.shiftKey ? -1 : 1)],
+]);
+window.addEventListener('keydown', event => {
+  showControls();
+  if (picker.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.key === ' ' && event.target.closest('button')) return;
+  if (event.key.toLowerCase() === 'f') {
+    event.preventDefault();
+    if (!event.repeat) toggleFullscreen();
+  } else if (shortcuts.has(event.key)) {
+    event.preventDefault();
+    goTo(shortcuts.get(event.key)(event));
+  }
+});
+
+window.addEventListener('hashchange', () => goTo(indexFromHash(), false));
+window.addEventListener('pagehide', () => players[current]?.stop());
+window.addEventListener('resize', showControls);
+presenter.addEventListener('pointermove', showControls);
+presenter.addEventListener('focusin', showControls);
+goTo(indexFromHash(), false);
+  </script>
+</body>
+</html>
