@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#101b31">
   <title>조민우 | 백엔드 개발자 포트폴리오</title>
   <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=2">
+  <script src="portfolio.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">본문 바로가기</a>
@@ -19,9 +19,8 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="#content" aria-label="조민우 포트폴리오 처음으로">CHO MIN U</a>
       <nav aria-label="포트폴리오 메뉴" id="nav">
-        <a href="#education">학력·자격</a>
         <a href="#about">소개</a>
-        <a href="#skills">기술</a>
+        <a href="#education">학력·자격</a>
         <a href="#experience">경력</a>
         <a href="#cases">문제 해결</a>
         <a href="#projects">프로젝트</a>
@@ -35,6 +34,24 @@
   <main id="content">
     <div class="intro">
       <div class="wrap">
+        <section id="about" aria-labelledby="intro-title">
+          <div class="profile-copy">
+            <p class="role">백엔드 개발자 <span>Java · Spring</span></p>
+            <h1 id="intro-title">데이터의 흐름을 설계하는<br>백엔드 개발자 <em>조민우</em>입니다.</h1>
+            <p class="bio">올포랜드에서 논문과 특허 자료를 갱신하는 과정을 자동화했습니다. 러닝 앱 RunToDo에서는 사용자가 위치 공유를 꺼도 운동 기록이 계속 저장되도록 설계했습니다.</p>
+            <div class="links">
+              <a href="mailto:whdkfma1456@naver.com">whdkfma1456@naver.com</a>
+              <a href="https://github.com/jjominu">github.com/jjominu <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <img class="portrait" src="portrait.png" width="1108" height="1420" alt="조민우 프로필 사진" fetchpriority="high">
+        </section>
+        <dl class="highlights">
+          <div><dt>239편</dt><dd>논문 표·그림 추출에 약 30분 소요</dd></div>
+          <div><dt>약 3,000건</dt><dd>검수를 거쳐 갱신한 5년 치 자료</dd></div>
+          <div><dt>우수상</dt><dd>캡스톤디자인 경진대회 · 묘식단</dd></div>
+          <div><dt>최우수상</dt><dd>2025 RISE UIC X경진대회 · 소상공인 푸드트럭 앱</dd></div>
+        </dl>
         <section id="education" aria-labelledby="education-title">
           <h2 id="education-title">학력·자격</h2>
           <dl class="credentials">
@@ -55,105 +72,8 @@
             </div>
           </dl>
         </section>
-        <section id="about" aria-labelledby="intro-title">
-          <div class="profile-copy">
-            <p class="role">백엔드 개발자 <span>Java · Spring</span></p>
-            <h1 id="intro-title">데이터의 흐름을 설계하는<br>백엔드 개발자 <em>조민우</em>입니다.</h1>
-            <p class="bio">올포랜드에서 논문과 특허 자료를 갱신하는 과정을 자동화했습니다. 러닝 앱 RunToDo에서는 사용자가 위치 공유를 꺼도 운동 기록이 계속 저장되도록 설계했습니다.</p>
-            <div class="links">
-              <a href="mailto:whdkfma1456@naver.com">whdkfma1456@naver.com</a>
-              <a href="https://github.com/jjominu">github.com/jjominu <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <img class="portrait" src="portrait.png" width="1108" height="1420" alt="조민우 프로필 사진" fetchpriority="high">
-        </section>
-        <dl class="highlights">
-          <div><dt>239편</dt><dd>논문 표·그림 추출에 약 30분 소요</dd></div>
-          <div><dt>약 3,000건</dt><dd>검수를 거쳐 갱신한 5년 치 자료</dd></div>
-          <div><dt>우수상</dt><dd>캡스톤디자인 경진대회 · 묘식단</dd></div>
-          <div><dt>최우수상</dt><dd>2025 RISE UIC X경진대회 · 소상공인 푸드트럭 앱</dd></div>
-        </dl>
       </div>
     </div>
-    <section class="section tinted" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <p class="label" lang="en">Skills</p>
-        <h2 id="skills-title">기술 스택</h2>
-        <dl class="skill-list">
-          <div class="skill-group">
-            <dt>인턴 실무</dt>
-            <dd><ul>
-              <li><img src="icons/python.svg" width="20" height="20" alt="">Python</li>
-              <li><img src="icons/googlecloud.svg" width="20" height="20" alt="">Google Cloud Storage</li>
-              <li><img src="icons/api.svg" width="20" height="20" alt="">ScienceON API</li>
-            </ul></dd>
-          </div>
-          <div class="skill-group">
-            <dt>백엔드</dt>
-            <dd><ul>
-              <li><img src="icons/java.svg" width="20" height="20" alt="">Java 21</li>
-              <li><img src="icons/spring.svg" width="20" height="20" alt="">Spring Boot 4.1</li>
-              <li><img src="icons/spring.svg" width="20" height="20" alt="">Spring MVC</li>
-              <li><img src="icons/spring.svg" width="20" height="20" alt="">Spring Data JPA</li>
-              <li><img src="icons/fastapi.svg" width="20" height="20" alt="">FastAPI</li>
-              <li><img src="icons/apachekafka.svg" width="20" height="20" alt="">Apache Kafka</li>
-              <li><img src="icons/websocket.svg" width="20" height="20" alt="">WebSocket</li>
-              <li><img src="icons/jwt.svg" width="20" height="20" alt="">JWT</li>
-            </ul></dd>
-          </div>
-          <div class="skill-group">
-            <dt>데이터베이스</dt>
-            <dd><ul>
-              <li><img src="icons/postgresql.svg" width="20" height="20" alt="">PostgreSQL</li>
-              <li><img src="icons/mysql.svg" width="20" height="20" alt="">MySQL</li>
-              <li><img src="icons/redis.svg" width="20" height="20" alt="">Redis</li>
-              <li><img src="icons/postgresql.svg" width="20" height="20" alt="">pgvector</li>
-              <li><img src="icons/firebase.svg" width="20" height="20" alt="">Firestore</li>
-            </ul></dd>
-          </div>
-          <div class="skill-group">
-            <dt>웹·모바일</dt>
-            <dd><ul>
-              <li><img src="icons/javascript.svg" width="20" height="20" alt="">JavaScript</li>
-              <li><img src="icons/typescript.svg" width="20" height="20" alt="">TypeScript</li>
-              <li><img src="icons/react.svg" width="20" height="20" alt="">React</li>
-              <li><img src="icons/react.svg" width="20" height="20" alt="">React Native</li>
-              <li><img src="icons/swift.svg" width="20" height="20" alt="">Swift</li>
-              <li><img src="icons/firebase.svg" width="20" height="20" alt="">Firebase</li>
-              <li><img src="icons/reactnavigation.svg" width="20" height="20" alt="">React Navigation</li>
-              <li><img src="icons/axios.svg" width="20" height="20" alt="">Axios</li>
-              <li><img src="icons/state.svg" width="20" height="20" alt="">Zustand</li>
-            </ul></dd>
-          </div>
-          <div class="skill-group">
-            <dt>AI·데이터 분석</dt>
-            <dd><ul>
-              <li><img src="icons/spring.svg" width="20" height="20" alt="">Spring AI</li>
-              <li><img src="icons/apple.svg" width="20" height="20" alt="">Foundation Models</li>
-              <li><img src="icons/googlecloud.svg" width="20" height="20" alt="">Document AI</li>
-              <li><img src="icons/openai.svg" width="20" height="20" alt="">OpenAI API</li>
-              <li><img src="icons/pandas.svg" width="20" height="20" alt="">pandas</li>
-              <li><img src="icons/scikitlearn.svg" width="20" height="20" alt="">scikit-learn</li>
-              <li><img src="icons/streamlit.svg" width="20" height="20" alt="">Streamlit</li>
-              <li><img src="icons/opencv.svg" width="20" height="20" alt="">OpenCV</li>
-              <li><img src="icons/map.svg" width="20" height="20" alt="">Folium</li>
-            </ul></dd>
-          </div>
-          <div class="skill-group">
-            <dt>개발 도구·하드웨어</dt>
-            <dd><ul>
-              <li><img src="icons/git.svg" width="20" height="20" alt="">Git</li>
-              <li><img src="icons/github.svg" width="20" height="20" alt="">GitHub</li>
-              <li><img src="icons/docker.svg" width="20" height="20" alt="">Docker Compose</li>
-              <li><img src="icons/maven.svg" width="20" height="20" alt="">Maven</li>
-              <li><img src="icons/swagger.svg" width="20" height="20" alt="">Swagger</li>
-              <li><img src="icons/raspberrypi.svg" width="20" height="20" alt="">Raspberry Pi</li>
-              <li><img src="icons/arduino.svg" width="20" height="20" alt="">Arduino</li>
-            </ul></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <p class="label" lang="en">Experience</p>
@@ -168,6 +88,11 @@
             <li>ScienceON API로 기본 정보를 수집하고 Python으로 PDF의 표·그림과 캡션을 추출했습니다.</li>
             <li>동기 처리 한도를 초과한 논문은 Google Cloud Storage를 이용해 비동기로 처리했습니다.</li>
             <li>원본 목록과 추출 결과를 대조해 누락 항목을 검수하고, 정제한 초록과 키워드를 데이터베이스에 저장했습니다.</li>
+          </ul>
+          <ul class="stack" aria-label="사용 기술">
+            <li><img src="icons/python.svg" width="18" height="18" alt="">Python</li>
+            <li><img src="icons/api.svg" width="18" height="18" alt="">ScienceON API</li>
+            <li><img src="icons/googlecloud.svg" width="18" height="18" alt="">Google Cloud Storage</li>
           </ul>
         </article>
       </div>
@@ -213,8 +138,28 @@
               <p class="summary">러닝 기록과 경로 재생, AI 코칭을 한 앱에 담았습니다.</p>
               <p>Kafka로 러닝 이벤트를 전달하고, 개인 기록은 PostgreSQL에 저장했습니다. 위치 공유에 동의한 사용자의 좌표만 Redis와 WebSocket을 거쳐 지도에 표시합니다.</p>
               <p>러닝 자료를 pgvector에서 검색하고 이전 대화까지 반영하는 Spring AI 기반 코칭 채팅을 구현했습니다.</p>
-              <p class="stack">Spring Boot · Kafka · Redis · PostgreSQL · React Native</p>
-              <a class="deck-link" href="../runtodo/">RunToDo 발표자료 <span aria-hidden="true">↗</span></a>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/spring.svg" width="18" height="18" alt="">Spring Boot 4.1</li>
+                <li><img src="icons/apachekafka.svg" width="18" height="18" alt="">Apache Kafka</li>
+                <li><img src="icons/redis.svg" width="18" height="18" alt="">Redis</li>
+                <li><img src="icons/postgresql.svg" width="18" height="18" alt="">PostgreSQL</li>
+                <li><img src="icons/java.svg" width="18" height="18" alt="">Java 21</li>
+                <li><img src="icons/spring.svg" width="18" height="18" alt="">Spring Data JPA</li>
+                <li><img src="icons/websocket.svg" width="18" height="18" alt="">WebSocket</li>
+                <li><img src="icons/jwt.svg" width="18" height="18" alt="">JWT</li>
+                <li><img src="icons/spring.svg" width="18" height="18" alt="">Spring AI</li>
+                <li><img src="icons/postgresql.svg" width="18" height="18" alt="">pgvector</li>
+                <li><img src="icons/react.svg" width="18" height="18" alt="">React Native</li>
+                <li><img src="icons/typescript.svg" width="18" height="18" alt="">TypeScript</li>
+                <li><img src="icons/maven.svg" width="18" height="18" alt="">Maven</li>
+                <li><img src="icons/docker.svg" width="18" height="18" alt="">Docker Compose</li>
+                <li><img src="icons/git.svg" width="18" height="18" alt="">Git</li>
+                <li><img src="icons/github.svg" width="18" height="18" alt="">GitHub</li>
+              </ul>
+              <div class="project-actions">
+                <a class="deck-link" href="../runtodo/">RunToDo 발표자료 <span aria-hidden="true">↗</span></a>
+                <button class="show-project" type="button" aria-label="RunToDo 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project myosicdan" aria-labelledby="myosicdan-title">
@@ -230,8 +175,23 @@
               <p class="summary">반려묘의 식단, 생활 기록, 건강검진 결과와 복약 일정을 한곳에서 관리합니다.</p>
               <p>식사량, 음수량, 체중, 혈액검사 기록을 종합하는 건강평가 기능을 구현했습니다.</p>
               <p>React Native와 Swift를 네이티브 브리지로 연결해 기기에서 평가 결과를 요약했습니다. AI를 지원하지 않는 기기에서는 자체 알고리즘으로 요약합니다.</p>
-              <p class="stack">React Native · TypeScript · Swift · Foundation Models · Firebase</p>
-              <a class="deck-link" href="../myosicdan/">묘식단 발표자료 <span aria-hidden="true">↗</span></a>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/react.svg" width="18" height="18" alt="">React Native</li>
+                <li><img src="icons/swift.svg" width="18" height="18" alt="">Swift</li>
+                <li><img src="icons/typescript.svg" width="18" height="18" alt="">TypeScript</li>
+                <li><img src="icons/firebase.svg" width="18" height="18" alt="">Firebase</li>
+                <li><img src="icons/apple.svg" width="18" height="18" alt="">Foundation Models</li>
+                <li><img src="icons/googlecloud.svg" width="18" height="18" alt="">Document AI</li>
+                <li><img src="icons/firebase.svg" width="18" height="18" alt="">Firestore</li>
+                <li><img src="icons/state.svg" width="18" height="18" alt="">Zustand</li>
+                <li><img src="icons/reactnavigation.svg" width="18" height="18" alt="">React Navigation</li>
+                <li><img src="icons/git.svg" width="18" height="18" alt="">Git</li>
+                <li><img src="icons/github.svg" width="18" height="18" alt="">GitHub</li>
+              </ul>
+              <div class="project-actions">
+                <a class="deck-link" href="../myosicdan/">묘식단 발표자료 <span aria-hidden="true">↗</span></a>
+                <button class="show-project" type="button" aria-label="묘식단 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project disaster" aria-labelledby="disaster-title">
@@ -244,7 +204,16 @@
               <p class="project-date">2025.03 – 2025.06</p>
               <p class="summary">지역과 월에 따라 재난 현황과 예측 결과를 지도에서 확인할 수 있습니다.</p>
               <p>3인 팀에서 기술 설계와 개발을 주도했습니다. 행정구역 코드로 재난문자와 지도 데이터를 연결하고 Random Forest로 재난 유형을 예측했습니다.</p>
-              <p class="stack">Python · pandas · scikit-learn · Streamlit · Folium</p>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/python.svg" width="18" height="18" alt="">Python</li>
+                <li><img src="icons/pandas.svg" width="18" height="18" alt="">pandas</li>
+                <li><img src="icons/scikitlearn.svg" width="18" height="18" alt="">scikit-learn</li>
+                <li><img src="icons/streamlit.svg" width="18" height="18" alt="">Streamlit</li>
+                <li><img src="icons/map.svg" width="18" height="18" alt="">Folium</li>
+              </ul>
+              <div class="project-actions">
+                <button class="show-project" type="button" aria-label="재난 예측·분석 대시보드 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project cat" aria-labelledby="cat-title">
@@ -257,7 +226,19 @@
               <p class="project-date">2025.03 – 2025.06</p>
               <p class="summary">Judge0으로 제출한 코드를 채점하고 GPT로 개선점을 설명하는 코딩 테스트 서비스입니다.</p>
               <p>Zustand로 로그인 상태를 관리하고 Axios로 토큰 처리를 통합했습니다. 랭킹 검색과 필터, 페이지네이션, PortOne 카카오페이 결제도 구현했습니다.</p>
-              <p class="stack">React · Zustand · Axios · Judge0 · GPT API</p>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/react.svg" width="18" height="18" alt="">React</li>
+                <li><img src="icons/state.svg" width="18" height="18" alt="">Zustand</li>
+                <li><img src="icons/axios.svg" width="18" height="18" alt="">Axios</li>
+                <li><img src="icons/judge.svg" width="18" height="18" alt="">Judge0</li>
+                <li><img src="icons/openai.svg" width="18" height="18" alt="">OpenAI API</li>
+                <li><img src="icons/payment.svg" width="18" height="18" alt="">PortOne</li>
+                <li><img src="icons/swagger.svg" width="18" height="18" alt="">Swagger</li>
+                <li><img src="icons/javascript.svg" width="18" height="18" alt="">JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button class="show-project" type="button" aria-label="코오테 (CAT) 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project docty" aria-labelledby="docty-title">
@@ -271,7 +252,15 @@
               <p class="project-date">2024.06 – 2024.12</p>
               <p class="summary">증상 입력에서 가까운 병원 탐색과 예약으로 이어지는 헬스케어 서비스입니다.</p>
               <p>액세스 토큰과 리프레시 토큰을 분리하고 쿠키를 이용한 갱신 절차를 구현했습니다. 병원 목록과 상세 정보 조회 API를 개발하고 인증 흐름을 팀에 공유했습니다.</p>
-              <p class="stack">Spring Boot · Spring MVC · JWT</p>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/java.svg" width="18" height="18" alt="">Java</li>
+                <li><img src="icons/spring.svg" width="18" height="18" alt="">Spring Boot</li>
+                <li><img src="icons/jwt.svg" width="18" height="18" alt="">JWT</li>
+                <li><img src="icons/spring.svg" width="18" height="18" alt="">Spring MVC</li>
+              </ul>
+              <div class="project-actions">
+                <button class="show-project" type="button" aria-label="Docty 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project doorbell" aria-labelledby="doorbell-title">
@@ -284,7 +273,16 @@
               <p class="project-date">2024.06 – 2024.12</p>
               <p class="summary">라즈베리파이를 이용해 방문자를 인식하고 실시간 영상을 확인하는 도어벨입니다.</p>
               <p>등록된 사용자와 방문자를 비교한 결과를 MySQL에 저장하고 JSON API로 조회하도록 구현했습니다. 장치와 서버 사이의 데이터 흐름을 문서화하고 테스트 계획을 세웠습니다.</p>
-              <p class="stack">Raspberry Pi · FastAPI · OpenCV · MySQL</p>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/raspberrypi.svg" width="18" height="18" alt="">Raspberry Pi</li>
+                <li><img src="icons/fastapi.svg" width="18" height="18" alt="">FastAPI</li>
+                <li><img src="icons/opencv.svg" width="18" height="18" alt="">OpenCV</li>
+                <li><img src="icons/mysql.svg" width="18" height="18" alt="">MySQL</li>
+                <li><img src="icons/python.svg" width="18" height="18" alt="">Python</li>
+              </ul>
+              <div class="project-actions">
+                <button class="show-project" type="button" aria-label="스마트 도어벨 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
           <article class="project machine" aria-labelledby="machine-title">
@@ -297,7 +295,14 @@
               <p class="project-date">2024.10 – 2024.11</p>
               <p class="summary">버튼을 누르면 3D 프린터로 제작한 손이 가위, 바위, 보 중 한 동작을 보여줍니다.</p>
               <p>동작마다 모터의 스텝 수와 속도를 지정했습니다. 반복 구동 후 손이 기준 위치로 돌아오도록 회전 각도를 조정하고 부품 간 간섭을 줄였습니다.</p>
-              <p class="stack">Arduino · 스텝모터 · 3D 프린팅</p>
+              <ul class="stack" aria-label="사용 기술">
+                <li><img src="icons/arduino.svg" width="18" height="18" alt="">Arduino</li>
+                <li><img src="icons/motor.svg" width="18" height="18" alt="">스텝모터</li>
+                <li><img src="icons/print3d.svg" width="18" height="18" alt="">3D 프린팅</li>
+              </ul>
+              <div class="project-actions">
+                <button class="show-project" type="button" aria-label="가위바위보 머신 전체보기" aria-haspopup="dialog">전체보기 <span aria-hidden="true">→</span></button>
+              </div>
             </div>
           </article>
         </div>
@@ -316,8 +321,9 @@
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
       <h2 id="viewer-title"></h2>
-      <button type="button" aria-label="미리보기 닫기">×</button>
+      <button type="button" aria-label="닫기">×</button>
     </div>
+    <div class="viewer-details"></div>
     <div class="viewer-images"></div>
   </dialog>
   <a class="to-top" href="#content" aria-label="맨 위로" hidden>↑</a>

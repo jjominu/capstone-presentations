@@ -3,6 +3,7 @@ const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
 const viewer = document.querySelector('#viewer');
 const images = viewer.querySelector('.viewer-images');
+const details = viewer.querySelector('.viewer-details');
 const progress = document.querySelector('#progress');
 const toTop = document.querySelector('.to-top');
 
@@ -44,18 +45,31 @@ document.addEventListener('keydown', event => {
   }
 });
 
-for (const preview of document.querySelectorAll('.preview')) {
-  preview.addEventListener('click', () => {
-    viewer.querySelector('h2').textContent = preview.closest('article').querySelector('h3').textContent;
-    const fullImages = Array.from(preview.querySelectorAll('img'), original => {
-      const image = original.cloneNode();
-      image.loading = 'eager';
-      return image;
-    });
-    images.replaceChildren(...fullImages);
-    viewer.showModal();
-    viewer.scrollTop = 0;
+function openProject(project, imagesFirst) {
+  viewer.querySelector('h2').textContent = project.querySelector('h3').textContent;
+  const heading = document.createElement('h3');
+  heading.textContent = '사용 기술';
+  const content = project.querySelectorAll('.project-body p, .deck-link');
+  details.replaceChildren(
+    heading,
+    project.querySelector('.stack').cloneNode(true),
+    ...Array.from(content, element => element.cloneNode(true))
+  );
+  const fullImages = Array.from(project.querySelectorAll('.preview img'), original => {
+    const image = original.cloneNode();
+    image.loading = 'eager';
+    return image;
   });
+  images.replaceChildren(...fullImages);
+  if (imagesFirst) viewer.append(details);
+  else viewer.append(images);
+  viewer.showModal();
+  viewer.scrollTop = 0;
+}
+
+for (const project of document.querySelectorAll('.project')) {
+  project.querySelector('.preview').addEventListener('click', () => openProject(project, true));
+  project.querySelector('.show-project').addEventListener('click', () => openProject(project, false));
 }
 viewer.querySelector('button').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {
