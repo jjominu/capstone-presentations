@@ -83,7 +83,6 @@ footer { background: var(--night); color: white; }
 .role span::before { content: ""; width: 1px; height: .82em; background: #77b9ff7a; }
 h1 { font-size: clamp(2.05rem, 3.65vw, 3.2rem); font-weight: 750; line-height: 1.29; margin: 1.2rem 0; }
 h1 em { font-style: normal; color: var(--accent); }
-.bio { color: var(--copy); max-width: 43rem; font-size: 1.12rem; line-height: 1.72; }
 .links { gap: .5rem 1.7rem; flex-wrap: wrap; font-weight: 550; letter-spacing: 0; }
 .profile-copy .links { margin-top: 1.35rem; }
 .links a { padding-block: .2rem; }
@@ -246,7 +245,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .credentials div:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
   #about { padding-block: 2rem; gap: 1.25rem; grid-template-columns: minmax(0,1fr) 24%; }
   h1 { font-size: clamp(1.55rem,4.35vw,2.3rem); }
-  .bio { font-size: 1rem; }
   .highlights { grid-template-columns: repeat(2,1fr); }
   .highlights dt { font-size: 1.4rem; }
   .cases { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -265,7 +263,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .portrait { grid-area: 1 / 2 / 3 / 3; border-radius: .7rem; }
   .role { justify-self: start; font-size: .74rem; padding: .23rem .6rem; align-self: end; }
   h1 { margin: 0; font-size: clamp(1.3rem,5.6vw,2rem); align-self: start; }
-  .bio, .links { grid-column: 1 / -1; }
+  .links { grid-column: 1 / -1; }
   .profile-copy .links { margin-top: 0; }
   .links { font-size: .94rem; gap: .15rem 1rem; }
   .highlights { gap: .6rem; }
