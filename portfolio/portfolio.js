@@ -55,10 +55,23 @@ function openProject(project, imagesFirst) {
     project.querySelector('.stack').cloneNode(true),
     ...Array.from(content, element => element.cloneNode(true))
   );
-  const fullImages = Array.from(project.querySelectorAll('.preview img'), original => {
+  const gallery = project.querySelector('template[data-gallery]');
+  const originals = [...project.querySelectorAll('.preview img')];
+  if (gallery) originals.push(...gallery.content.querySelectorAll('img'));
+  images.dataset.layout = gallery?.dataset.gallery || '';
+  const fullImages = originals.map(original => {
     const image = original.cloneNode();
     image.loading = 'eager';
-    return image;
+    if (!gallery) return image;
+    const link = document.createElement('a');
+    link.href = image.getAttribute('src');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', image.alt + ' 원본 보기 (새 탭)');
+    const caption = document.createElement('span');
+    caption.textContent = image.alt;
+    link.append(image, caption);
+    return link;
   });
   images.replaceChildren(...fullImages);
   if (imagesFirst) viewer.append(details);
