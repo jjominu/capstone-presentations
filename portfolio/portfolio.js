@@ -55,6 +55,13 @@ function openProject(project, imagesFirst) {
     project.querySelector('.stack').cloneNode(true),
     ...Array.from(content, element => element.cloneNode(true))
   );
+  const notes = project.querySelector('.notes');
+  if (notes) {
+    const section = document.createElement('section');
+    section.className = 'viewer-notes';
+    section.append(notes.content.cloneNode(true));
+    details.append(section);
+  }
   const gallery = project.querySelector('template[data-gallery]');
   const originals = [...project.querySelectorAll('.preview img')];
   if (gallery) originals.push(...gallery.content.querySelectorAll('img'));
@@ -76,7 +83,7 @@ function openProject(project, imagesFirst) {
   images.replaceChildren(...fullImages);
   if (imagesFirst) viewer.append(details);
   else viewer.append(images);
-  viewer.showModal();
+  if (!viewer.open) viewer.showModal();
   viewer.scrollTop = 0;
 }
 
@@ -88,6 +95,14 @@ viewer.querySelector('button').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
+
+// Open a project directly from a shared link such as #project-runtodo.
+function openFromHash() {
+  const project = document.getElementById(location.hash.slice(1));
+  if (project?.matches('.project')) openProject(project, false);
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
 
 function updateScroll() {
   const distance = document.documentElement.scrollHeight - window.innerHeight;
